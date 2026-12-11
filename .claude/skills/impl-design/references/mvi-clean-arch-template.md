@@ -25,6 +25,7 @@ package me.dwidar.shaterai.feature.meetings.domain.repository
 
 import kotlinx.coroutines.flow.Flow
 import me.dwidar.shaterai.feature.meetings.domain.model.Meeting
+import me.dwidar.shaterai.feature.ui_kit_feature.theme.ShaterElevation
 
 interface MeetingsRepository {
     fun getRecentMeetings(): Flow<List<Meeting>>
@@ -38,6 +39,7 @@ package me.dwidar.shaterai.feature.meetings.domain.usecase
 
 import kotlinx.coroutines.flow.Flow
 import me.dwidar.shaterai.feature.meetings.domain.model.Meeting
+import me.dwidar.shaterai.feature.ui_kit_feature.theme.ShaterElevation
 import me.dwidar.shaterai.feature.meetings.domain.repository.MeetingsRepository
 
 class GetRecentMeetingsUseCase(
@@ -57,6 +59,7 @@ package me.dwidar.shaterai.feature.meetings.presentation.mvi
 
 import androidx.compose.runtime.Immutable
 import me.dwidar.shaterai.feature.meetings.domain.model.Meeting
+import me.dwidar.shaterai.feature.ui_kit_feature.theme.ShaterElevation
 
 // 1. Single Immutable UI State
 @Immutable
@@ -174,7 +177,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.MaterialTheme
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import me.dwidar.shaterai.feature.meetings.presentation.mvi.MeetingsEffect
 import me.dwidar.shaterai.feature.meetings.presentation.mvi.MeetingsIntent
@@ -216,7 +219,7 @@ fun MeetingsContent(
     Scaffold(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFFF4F5F9))
+            .background(MaterialTheme.colorScheme.background)
     ) { innerPadding ->
         // Render screen sections (Header, Search, MeetingCards list, BottomNav)
     }
@@ -239,16 +242,15 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import me.dwidar.shaterai.ui.theme.ShaterAITheme
+import me.dwidar.shaterai.feature.ui_kit_feature.theme.ShaterAITheme
 
 @Composable
 fun ShaterSearchBar(
@@ -261,15 +263,15 @@ fun ShaterSearchBar(
         modifier = modifier
             .fillMaxWidth()
             .height(48.dp)
-            .background(Color.White, RoundedCornerShape(24.dp))
+            .background(MaterialTheme.colorScheme.surface, CircleShape)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         // Icon and TextField
         Text(
             text = if (query.isEmpty()) placeholder else query,
-            color = Color(0xFF79747E),
-            fontSize = 15.sp
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.bodyLarge
         )
     }
 }
@@ -297,17 +299,18 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import me.dwidar.shaterai.feature.meetings.domain.model.Meeting
-import me.dwidar.shaterai.ui.theme.ShaterAITheme
+import me.dwidar.shaterai.feature.ui_kit_feature.theme.ShaterElevation
+import me.dwidar.shaterai.feature.ui_kit_feature.theme.ShaterAITheme
 
 @Composable
 fun MeetingCard(
@@ -319,9 +322,10 @@ fun MeetingCard(
         modifier = modifier
             .fillMaxWidth()
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(ShaterElevation.CardBorder, MaterialTheme.colorScheme.outline),
+        elevation = CardDefaults.cardElevation(defaultElevation = ShaterElevation.Card)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(text = meeting.title)

@@ -83,11 +83,16 @@ To prepare for a multi-modular architecture (e.g., `:core:ui-kit` / `:feature:ui
     │   ├── ShaterFloatingActionButton.kt
     │   ├── ShaterStatusDot.kt
     │   └── ShaterUserAvatar.kt
-    └── theme/
-        ├── ShaterColors.kt
-        ├── ShaterTypography.kt
-        └── ShaterElevation.kt
+    └── theme/                      # Implemented: the app theme lives here
+        ├── ShaterPalette.kt        # Raw color tokens (internal, never used directly in UI)
+        ├── ShaterColors.kt         # Light/Dark M3 ColorScheme + ShaterExtendedColors
+        ├── ShaterTypography.kt     # Manrope/Montserrat families, Typography, ShaterBrandLogoTextStyle
+        ├── ShaterShapes.kt         # M3 Shapes (10/16/20/28.dp)
+        ├── ShaterElevation.kt      # Elevation and FAB shadow tokens
+        ├── ShaterAITheme.kt        # ShaterAITheme composable + ShaterAITheme.extendedColors
+        └── ShaterThemePreview.kt   # Palette and type-scale preview sheet
     ```
+* **Theme usage:** wrap previews and the app in `me.dwidar.shaterai.feature.ui_kit_feature.theme.ShaterAITheme`. In UI code never hard-code hex colors or font sizes. Use `MaterialTheme.colorScheme`, `MaterialTheme.typography`, `MaterialTheme.shapes` and, for logo and meta colors, `ShaterAITheme.extendedColors`. See [design-tokens.md](./references/design-tokens.md) for which role maps to which design element.
 * **Strict Component Reuse:**
   * **DO NOT** duplicate shared components across individual feature packages.
   * Always check `ui_kit_feature` first. If a component already exists or can be generalized, reuse or extend it.
@@ -135,8 +140,8 @@ Every feature must follow the unidirectional data flow (UDF) of MVI:
 * **Edge-to-Edge System Bar Handling**:
   * Respect system insets using `Modifier.statusBarsPadding()`, `Modifier.navigationBarsPadding()`, or passing inner padding from `Scaffold`.
 * **Typography & Fonts**:
-  * Brand titles use `Outfit` font family (`FontWeight.ExtraBold` or `FontWeight.Bold`).
-  * Body and labels use `Geist` or platform clean sans-serif.
+  * All UI text uses **Manrope** through `MaterialTheme.typography` (bundled in `res/font/manrope_*.ttf`).
+  * The "SHATER AI" wordmark uses **Montserrat ExtraBold** through `ShaterBrandLogoTextStyle`, colored with `extendedColors.brandShater` / `brandAi`.
 * **Previews**:
   * Every composable screen and sub-component must provide a `@Preview(showBackground = true)` composable wrapped in `ShaterAITheme`.
 
@@ -164,5 +169,5 @@ When assigned to implement or update a screen from Claude Design:
    * Create `<Feature>Screen.kt` using Scaffold, LazyColumn/LazyRow for scrolling lists, and exact design colors and shapes.
    * Extract every sub-component into its own separate file under `ui/components/` (or `ui_kit_feature/components/` if shared). Never bundle multiple components into one file.
 6. **Verify Visual Fidelity**:
-   * Compare margins, paddings, corner radiuses (e.g. 16.dp for cards, 24.dp for search bar, 16.dp for FAB).
+   * Compare margins, paddings and corner radiuses with [design-tokens.md](./references/design-tokens.md) (e.g. 20.dp cards with a 1.dp outline border, 28.dp extended FAB, 10.dp chips).
    * Ensure light/dark theme adaptability.

@@ -72,7 +72,7 @@ When this command is invoked:
    - **Step 3: Domain Layer (DDD)** - Build pure Kotlin models, repository interfaces, and use cases in `me.dwidar.shaterai.feature.<feature>.domain`.
    - **Step 4: Presentation Layer (MVI)** - Define `<Feature>State`, `<Feature>Intent`, `<Feature>Effect`, and `<Feature>ViewModel` in `presentation.mvi`.
    - **Step 5: Compose UI** - Build `<Feature>Screen.kt` and sub-components under `ui/components/`. **Rule:** Strictly one UI component per file with `@Preview`.
-   - **Step 6: Visual Fidelity** - Ensure design tokens, spacing, colors, font families (Outfit ExtraBold / Geist), and dark/light support match the design exactly.
+   - **Step 6: Visual Fidelity** - Ensure design tokens, spacing, colors, font families (Manrope / Montserrat ExtraBold logo, via `ui_kit_feature/theme`), and dark/light support match the design exactly.
 
 ---
 

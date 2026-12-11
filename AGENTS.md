@@ -31,3 +31,4 @@ For detailed command specifications and guidelines for adding future commands, s
    - Unidirectional data flow using immutable State, sealed interface Intent, sealed interface Effect, and a ViewModel exposing `StateFlow<State>` and `Flow<Effect>`.
 5. **Visual Fidelity**:
    - Adhere strictly to the SHATER AI UX/UI design in Claude Design and design tokens defined in [`.claude/skills/impl-design/references/design-tokens.md`](.claude/skills/impl-design/references/design-tokens.md).
+   - The app theme (`ShaterAITheme`: colors, Manrope/Montserrat typography, shapes, elevation) lives in `me.dwidar.shaterai.feature.ui_kit_feature.theme`. Use `MaterialTheme.colorScheme` / `typography` / `shapes` and `ShaterAITheme.extendedColors`; never hard-code hex colors or font sizes in UI code.
