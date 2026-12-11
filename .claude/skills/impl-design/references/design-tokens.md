@@ -1,6 +1,6 @@
-# SHATER AI — Figma Design Tokens
+# SHATER AI — Design Tokens
 
-Extracted from Figma File: [SHATER AI](https://www.figma.com/design/3zX7JFMMuzyVcLBkdHgjAh/SHATER-AI?node-id=0-1&t=c3p3dLk1dJPEb6Sp-1)
+Originally extracted from the SHATER AI design; the source of truth is now the SHATER AI project in Claude Design. Re-verify against it if tokens differ.
 
 ---
 

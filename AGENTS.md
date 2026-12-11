@@ -1,6 +1,6 @@
 # ShaterAI Agent Guidelines & Commands
 
-Welcome to the **ShaterAI** Android project. This repository uses the Antigravity Agent Customization System to maintain high architectural fidelity, visual alignment with Figma, and strict Clean Architecture + DDD + MVI standards.
+Welcome to the **ShaterAI** Android project. This repository uses the Antigravity Agent Customization System to maintain high architectural fidelity, visual alignment with the Claude Design UX/UI design, and strict Clean Architecture + DDD + MVI standards.
 
 ---
 
@@ -10,10 +10,10 @@ The workspace supports specialized commands that route directly to procedural sk
 
 | Command | Skill | Description |
 | :--- | :--- | :--- |
-| `git-commit-msg`<br>`/git-commit-msg` | [`git-commit-msg`](.agents/skills/git-commit-msg/SKILL.md) | Generates a structured, professional Git commit message based on workspace git status and diff. |
-| `impl-design <feature/screen name>`<br>`/impl-design <feature/screen name>` | [`implement-design`](.agents/skills/implement-design/SKILL.md) | Implements an Android UI screen or feature from Figma using Jetpack Compose, Clean Architecture, DDD, and MVI. |
+| `git-commit-msg`<br>`/git-commit-msg` | [`git-commit-msg`](.claude/skills/git-commit-msg/SKILL.md) | Generates a structured, professional Git commit message based on workspace git status and diff. |
+| `impl-design <feature/screen name>`<br>`/impl-design <feature/screen name>` | [`impl-design`](.claude/skills/impl-design/SKILL.md) | Implements an Android UI screen or feature from the SHATER AI Claude Design project using Jetpack Compose, Clean Architecture, DDD, and MVI. |
 
-For detailed command specifications and guidelines for adding future commands, see [`.agents/rules/commands.md`](.agents/rules/commands.md).
+For detailed command specifications and guidelines for adding future commands, see [`.claude/rules/commands.md`](.claude/rules/commands.md).
 
 ---
 
@@ -30,4 +30,4 @@ For detailed command specifications and guidelines for adding future commands, s
 4. **MVI Pattern**:
    - Unidirectional data flow using immutable State, sealed interface Intent, sealed interface Effect, and a ViewModel exposing `StateFlow<State>` and `Flow<Effect>`.
 5. **Visual Fidelity**:
-   - Adhere strictly to the [SHATER AI Figma Design](https://www.figma.com/design/3zX7JFMMuzyVcLBkdHgjAh/SHATER-AI?node-id=3-13) and design tokens defined in [`.agents/skills/implement-design/references/design-tokens.md`](.agents/skills/implement-design/references/design-tokens.md).
+   - Adhere strictly to the SHATER AI UX/UI design in Claude Design and design tokens defined in [`.claude/skills/impl-design/references/design-tokens.md`](.claude/skills/impl-design/references/design-tokens.md).
