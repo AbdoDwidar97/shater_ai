@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">شاطر AI</string>
+
+    <!-- Meetings list -->
+    <string name="meetings_section_label">كل الاجتماعات · %1$d</string>
+    <string name="meetings_new_meeting">اجتماع جديد</string>
+    <string name="meetings_new_meeting_cd">اجتماع أو محاضرة جديدة</string>
+    <string name="meetings_empty_title">لا توجد اجتماعات بعد</string>
+    <string name="meetings_empty_hint">اضغط على اجتماع جديد لتسجيل أول اجتماع أو محاضرة.</string>
+
+    <!-- Meeting metadata: "اليوم · 42 دقيقة" -->
+    <string name="meeting_meta">%1$s · %2$s</string>
+    <string name="meeting_date_today">اليوم</string>
+    <string name="meeting_date_yesterday">أمس</string>
+    <string name="meeting_duration_minutes">%1$d دقيقة</string>
+    <plurals name="meeting_duration_hours">
+        <item quantity="one">ساعة</item>
+        <item quantity="two">ساعتان</item>
+        <item quantity="few">%1$d ساعات</item>
+        <item quantity="many">%1$d ساعة</item>
+        <item quantity="other">%1$d ساعة</item>
+    </plurals>
+    <string name="meeting_duration_hours_and_minutes">%1$s و%2$s</string>
+
+    <!-- App settings (theme and language actions) -->
+    <string name="settings_change_language">تغيير اللغة</string>
+    <string name="settings_switch_to_dark">التبديل إلى الوضع الداكن</string>
+    <string name="settings_switch_to_light">التبديل إلى الوضع الفاتح</string>
+    <string name="settings_language_title">اللغة</string>
+</resources>

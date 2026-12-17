@@ -6,16 +6,44 @@ This reference contains production-ready Kotlin templates for building features 
 
 ## 1. Domain Layer (Pure Kotlin)
 
-### Domain Model: `Meeting.kt`
+### Domain Entity: `MeetingEntity.kt` (`domain/entity/`)
 ```kotlin
-package me.dwidar.shaterai.feature.meetings.domain.model
+package me.dwidar.shaterai.feature.meetings.domain.entity
 
-data class Meeting(
+import kotlin.time.Duration
+
+// Domain classes always end in `Entity`. Display text is derived in the UI layer by a helper object.
+data class MeetingEntity(
     val id: String,
     val title: String,
-    val formattedDate: String,
-    val durationText: String,
-    val summaryPreview: String
+    val summary: String,
+    val recordedAtEpochMillis: Long,
+    val duration: Duration
+)
+```
+
+### Data Model + Mapper: `MeetingDataModel.kt` (`data/model/`)
+```kotlin
+package me.dwidar.shaterai.feature.meetings.data.model
+
+import me.dwidar.shaterai.feature.meetings.domain.entity.MeetingEntity
+import kotlin.time.Duration.Companion.minutes
+
+// Data classes always end in `DataModel`. The mapper lives in THIS file; no separate mapper file/folder.
+data class MeetingDataModel(
+    val id: String,
+    val title: String,
+    val summary: String,
+    val recordedAtEpochMillis: Long,
+    val durationMinutes: Long
+)
+
+fun MeetingDataModel.toEntity(): MeetingEntity = MeetingEntity(
+    id = id,
+    title = title,
+    summary = summary,
+    recordedAtEpochMillis = recordedAtEpochMillis,
+    duration = durationMinutes.minutes
 )
 ```
 
@@ -24,12 +52,12 @@ data class Meeting(
 package me.dwidar.shaterai.feature.meetings.domain.repository
 
 import kotlinx.coroutines.flow.Flow
-import me.dwidar.shaterai.feature.meetings.domain.model.Meeting
+import me.dwidar.shaterai.feature.meetings.domain.entity.MeetingEntity
 import me.dwidar.shaterai.feature.ui_kit_feature.theme.ShaterElevation
 
 interface MeetingsRepository {
-    fun getRecentMeetings(): Flow<List<Meeting>>
-    suspend fun searchMeetings(query: String): List<Meeting>
+    fun getRecentMeetings(): Flow<List<MeetingEntity>>
+    suspend fun searchMeetings(query: String): List<MeetingEntity>
 }
 ```
 
@@ -38,14 +66,14 @@ interface MeetingsRepository {
 package me.dwidar.shaterai.feature.meetings.domain.usecase
 
 import kotlinx.coroutines.flow.Flow
-import me.dwidar.shaterai.feature.meetings.domain.model.Meeting
+import me.dwidar.shaterai.feature.meetings.domain.entity.MeetingEntity
 import me.dwidar.shaterai.feature.ui_kit_feature.theme.ShaterElevation
 import me.dwidar.shaterai.feature.meetings.domain.repository.MeetingsRepository
 
 class GetRecentMeetingsUseCase(
     private val repository: MeetingsRepository
 ) {
-    operator fun invoke(): Flow<List<Meeting>> = repository.getRecentMeetings()
+    operator fun invoke(): Flow<List<MeetingEntity>> = repository.getRecentMeetings()
 }
 ```
 
@@ -58,7 +86,7 @@ class GetRecentMeetingsUseCase(
 package me.dwidar.shaterai.feature.meetings.presentation.mvi
 
 import androidx.compose.runtime.Immutable
-import me.dwidar.shaterai.feature.meetings.domain.model.Meeting
+import me.dwidar.shaterai.feature.meetings.domain.entity.MeetingEntity
 import me.dwidar.shaterai.feature.ui_kit_feature.theme.ShaterElevation
 
 // 1. Single Immutable UI State
@@ -66,7 +94,7 @@ import me.dwidar.shaterai.feature.ui_kit_feature.theme.ShaterElevation
 data class MeetingsState(
     val isLoading: Boolean = false,
     val searchQuery: String = "",
-    val meetings: List<Meeting> = emptyList(),
+    val meetings: List<MeetingEntity> = emptyList(),
     val errorMessage: String? = null
 )
 
@@ -226,6 +254,44 @@ fun MeetingsContent(
 }
 ```
 
+### UI Helper Object: `MeetingMetaFormatter.kt` (`presentation/ui/helper/`)
+```kotlin
+package me.dwidar.shaterai.feature.meetings.presentation.ui.helper
+
+import android.content.res.Resources
+import me.dwidar.shaterai.R
+import kotlin.time.Duration
+
+// Singleton, stateless, one public method per job. Resources is a parameter, not a field.
+object MeetingMetaFormatter {
+
+    fun formatMeta(resources: Resources, recordedAtEpochMillis: Long, duration: Duration): String =
+        resources.getString(
+            R.string.meeting_meta,
+            formatDate(resources, recordedAtEpochMillis),
+            formatDuration(resources, duration),
+        )
+
+    fun formatDate(resources: Resources, recordedAtEpochMillis: Long): String = TODO("Today / Yesterday / Dec 8")
+
+    fun formatDuration(resources: Resources, duration: Duration): String = TODO("42 min / 1 h 15 min")
+}
+```
+Call it directly from the UI: `MeetingMetaFormatter.formatMeta(LocalContext.current.resources, ...)`.
+
+### Local Persistence: `LocalDataSourceManager`
+```kotlin
+@Singleton
+class AppSettingsLocalDataSource @Inject constructor(
+    private val localDataSourceManager: LocalDataSourceManager,
+) {
+    fun getThemeModeName(): String? = localDataSourceManager.getValue<String>(KEY_THEME_MODE)
+    fun setThemeModeName(name: String) = localDataSourceManager.setValue(KEY_THEME_MODE, name)
+
+    private companion object { const val KEY_THEME_MODE = "theme_mode" }
+}
+```
+
 ---
 
 ## 5. UI Kit Feature & Component Isolation (`ui_kit_feature`)
@@ -308,13 +374,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import me.dwidar.shaterai.feature.meetings.domain.model.Meeting
+import kotlin.time.Duration.Companion.minutes
+import me.dwidar.shaterai.feature.meetings.domain.entity.MeetingEntity
 import me.dwidar.shaterai.feature.ui_kit_feature.theme.ShaterElevation
 import me.dwidar.shaterai.feature.ui_kit_feature.theme.ShaterAITheme
 
 @Composable
 fun MeetingCard(
-    meeting: Meeting,
+    meeting: MeetingEntity,
+    metaText: String, // built by MeetingMetaFormatter.formatMeta(resources, ...) in the parent list
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -329,8 +397,8 @@ fun MeetingCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(text = meeting.title)
-            Text(text = "${meeting.formattedDate} • ${meeting.durationText}")
-            Text(text = meeting.summaryPreview)
+            Text(text = metaText)
+            Text(text = meeting.summary)
         }
     }
 }
@@ -340,13 +408,14 @@ fun MeetingCard(
 private fun MeetingCardPreview() {
     ShaterAITheme {
         MeetingCard(
-            meeting = Meeting(
+            meeting = MeetingEntity(
                 id = "1",
                 title = "Q3 Product Roadmap",
-                formattedDate = "Sep 15, 10:00 AM",
-                durationText = "45 min",
-                summaryPreview = "Decided to align Q3 delivery dates with marketing milestone."
+                summary = "Decided to align Q3 delivery dates with marketing milestone.",
+                recordedAtEpochMillis = 0L,
+                duration = 45.minutes
             ),
+            metaText = "Today · 45 min",
             onClick = {},
             modifier = Modifier.padding(16.dp)
         )
