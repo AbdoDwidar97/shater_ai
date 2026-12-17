@@ -11,7 +11,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import me.dwidar.shaterai.R
-import me.dwidar.shaterai.feature.app_settings.domain.model.AppLanguage
+import me.dwidar.shaterai.feature.app_settings.domain.entity.AppLanguageEntity
 import me.dwidar.shaterai.feature.app_settings.presentation.mvi.AppSettingsState
 import me.dwidar.shaterai.feature.app_settings.presentation.ui.AppSettingsActionsContent
 import me.dwidar.shaterai.feature.meetings.presentation.mvi.MeetingsIntent
@@ -73,7 +73,7 @@ fun MeetingsContent(
 private fun PreviewTopBar(isDarkTheme: Boolean) {
     ShaterTopAppBar {
         AppSettingsActionsContent(
-            state = AppSettingsState(selectedLanguage = AppLanguage.ENGLISH),
+            state = AppSettingsState(selectedLanguage = AppLanguageEntity.ENGLISH),
             isDarkTheme = isDarkTheme,
             onIntent = {},
         )

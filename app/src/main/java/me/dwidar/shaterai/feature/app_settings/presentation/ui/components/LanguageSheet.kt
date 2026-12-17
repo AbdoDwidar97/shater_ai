@@ -9,7 +9,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import me.dwidar.shaterai.R
-import me.dwidar.shaterai.feature.app_settings.domain.model.AppLanguage
+import me.dwidar.shaterai.feature.app_settings.domain.entity.AppLanguageEntity
 import me.dwidar.shaterai.feature.ui_kit_feature.components.ShaterBottomSheet
 import me.dwidar.shaterai.feature.ui_kit_feature.components.ShaterSheetOptionRow
 import me.dwidar.shaterai.feature.ui_kit_feature.theme.ShaterAITheme
@@ -17,8 +17,8 @@ import me.dwidar.shaterai.feature.ui_kit_feature.theme.ShaterAITheme
 /** Bottom sheet listing the supported languages; [selected] is marked with a check. */
 @Composable
 fun LanguageSheet(
-    selected: AppLanguage,
-    onSelect: (AppLanguage) -> Unit,
+    selected: AppLanguageEntity,
+    onSelect: (AppLanguageEntity) -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -29,7 +29,7 @@ fun LanguageSheet(
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
         )
-        AppLanguage.entries.forEach { language ->
+        AppLanguageEntity.entries.forEach { language ->
             ShaterSheetOptionRow(
                 label = stringResource(language.labelRes()),
                 selected = language == selected,
@@ -39,15 +39,15 @@ fun LanguageSheet(
     }
 }
 
-private fun AppLanguage.labelRes(): Int = when (this) {
-    AppLanguage.ENGLISH -> R.string.settings_language_english
-    AppLanguage.ARABIC -> R.string.settings_language_arabic
+private fun AppLanguageEntity.labelRes(): Int = when (this) {
+    AppLanguageEntity.ENGLISH -> R.string.settings_language_english
+    AppLanguageEntity.ARABIC -> R.string.settings_language_arabic
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun LanguageSheetPreview() {
     ShaterAITheme(darkTheme = false) {
-        LanguageSheet(selected = AppLanguage.ENGLISH, onSelect = {}, onDismiss = {})
+        LanguageSheet(selected = AppLanguageEntity.ENGLISH, onSelect = {}, onDismiss = {})
     }
 }

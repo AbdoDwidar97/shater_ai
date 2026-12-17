@@ -1,12 +1,12 @@
 package me.dwidar.shaterai.feature.meetings.presentation.mvi
 
 import androidx.compose.runtime.Immutable
-import me.dwidar.shaterai.feature.meetings.domain.model.Meeting
+import me.dwidar.shaterai.feature.meetings.domain.entity.MeetingEntity
 
 @Immutable
 data class MeetingsState(
     val isLoading: Boolean = true,
-    val meetings: List<Meeting> = emptyList(),
+    val meetings: List<MeetingEntity> = emptyList(),
 )
 
 sealed interface MeetingsIntent {

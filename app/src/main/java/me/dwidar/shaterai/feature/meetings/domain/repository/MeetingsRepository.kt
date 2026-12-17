@@ -1,8 +1,8 @@
 package me.dwidar.shaterai.feature.meetings.domain.repository
 
 import kotlinx.coroutines.flow.Flow
-import me.dwidar.shaterai.feature.meetings.domain.model.Meeting
+import me.dwidar.shaterai.feature.meetings.domain.entity.MeetingEntity
 
 interface MeetingsRepository {
-    fun observeMeetings(): Flow<List<Meeting>>
+    fun observeMeetings(): Flow<List<MeetingEntity>>
 }

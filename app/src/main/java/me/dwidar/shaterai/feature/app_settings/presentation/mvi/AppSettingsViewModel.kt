@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import me.dwidar.shaterai.feature.app_settings.domain.model.ThemeMode
+import me.dwidar.shaterai.feature.app_settings.domain.entity.ThemeModeEntity
 import me.dwidar.shaterai.feature.app_settings.domain.usecase.GetAppLanguageUseCase
 import me.dwidar.shaterai.feature.app_settings.domain.usecase.SetAppLanguageUseCase
 import me.dwidar.shaterai.feature.app_settings.domain.usecase.SetThemeModeUseCase
@@ -25,7 +25,7 @@ class AppSettingsViewModel @Inject constructor(
     fun onIntent(intent: AppSettingsIntent) {
         when (intent) {
             is AppSettingsIntent.OnThemeToggleClicked ->
-                setThemeMode(if (intent.isDarkTheme) ThemeMode.LIGHT else ThemeMode.DARK)
+                setThemeMode(if (intent.isDarkTheme) ThemeModeEntity.LIGHT else ThemeModeEntity.DARK)
 
             AppSettingsIntent.OnLanguageClicked ->
                 _uiState.update { it.copy(isLanguageSheetVisible = true) }

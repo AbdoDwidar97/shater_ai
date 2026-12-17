@@ -29,6 +29,13 @@ For detailed command specifications and guidelines for adding future commands, s
    - Never duplicate shared UI elements across features.
 4. **MVI Pattern**:
    - Unidirectional data flow using immutable State, sealed interface Intent, sealed interface Effect, and a ViewModel exposing `StateFlow<State>` and `Flow<Effect>`.
-5. **Visual Fidelity**:
+5. **Entity / DataModel Naming**:
+   - Domain classes (data classes and enums) end in `Entity` and live in `domain/entity/` (`MeetingEntity`). Data classes end in `DataModel` and live in `data/model/` (`MeetingDataModel`).
+   - Mappers (`toEntity()` / `toDataModel()`) are extension functions in the same file as the DataModel; never a separate mapper file or folder.
+6. **UI Helpers**:
+   - Formatting and derivation logic for the UI lives in singleton `object`s under `presentation/ui/helper/` (shared ones in `ui_kit_feature/helper/`), with small public single-purpose methods (`formatDate()`, `formatDuration()`) that take `Resources` / `Context` as a parameter. See `MeetingMetaFormatter`.
+7. **Local Persistence**:
+   - Never use `SharedPreferences` directly. Use `LocalDataSourceManager` (`me.dwidar.shaterai.feature.local_data_source_manager`) with `setValue(key, value)` / `getValue<T>(key)`.
+8. **Visual Fidelity**:
    - Adhere strictly to the SHATER AI UX/UI design in Claude Design and design tokens defined in [`.claude/skills/impl-design/references/design-tokens.md`](.claude/skills/impl-design/references/design-tokens.md).
    - The app theme (`ShaterAITheme`: colors, Manrope/Montserrat typography, shapes, elevation) lives in `me.dwidar.shaterai.feature.ui_kit_feature.theme`. Use `MaterialTheme.colorScheme` / `typography` / `shapes` and `ShaterAITheme.extendedColors`; never hard-code hex colors or font sizes in UI code.

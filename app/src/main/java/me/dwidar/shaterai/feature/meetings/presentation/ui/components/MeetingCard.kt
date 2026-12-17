@@ -15,7 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import me.dwidar.shaterai.feature.meetings.domain.model.Meeting
+import me.dwidar.shaterai.feature.meetings.domain.entity.MeetingEntity
 import me.dwidar.shaterai.feature.meetings.presentation.ui.preview.previewMeetings
 import me.dwidar.shaterai.feature.ui_kit_feature.theme.ShaterAITheme
 import me.dwidar.shaterai.feature.ui_kit_feature.theme.ShaterElevation
@@ -27,7 +27,7 @@ import me.dwidar.shaterai.feature.ui_kit_feature.theme.ShaterElevation
  */
 @Composable
 fun MeetingCard(
-    meeting: Meeting,
+    meeting: MeetingEntity,
     metaText: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,

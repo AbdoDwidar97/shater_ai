@@ -5,25 +5,23 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import me.dwidar.shaterai.feature.meetings.domain.model.Meeting
-import me.dwidar.shaterai.feature.meetings.presentation.ui.format.MeetingMetaFormatter
+import me.dwidar.shaterai.feature.meetings.domain.entity.MeetingEntity
+import me.dwidar.shaterai.feature.meetings.presentation.ui.helper.MeetingMetaFormatter
 import me.dwidar.shaterai.feature.meetings.presentation.ui.preview.previewMeetings
 import me.dwidar.shaterai.feature.ui_kit_feature.theme.ShaterAITheme
 
 /** Scrolling list of [MeetingCard]s; the 110dp bottom padding keeps the last card clear of the FAB. */
 @Composable
 fun MeetingsList(
-    meetings: List<Meeting>,
+    meetings: List<MeetingEntity>,
     onMeetingClick: (meetingId: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val resources = LocalContext.current.resources
-    val formatter = remember(resources) { MeetingMetaFormatter(resources) }
     LazyColumn(
         modifier = modifier,
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 110.dp),
@@ -32,7 +30,7 @@ fun MeetingsList(
         items(items = meetings, key = { it.id }) { meeting ->
             MeetingCard(
                 meeting = meeting,
-                metaText = formatter.format(meeting.recordedAtEpochMillis, meeting.duration),
+                metaText = MeetingMetaFormatter.formatMeta(resources, meeting.recordedAtEpochMillis, meeting.duration),
                 onClick = { onMeetingClick(meeting.id) },
             )
         }

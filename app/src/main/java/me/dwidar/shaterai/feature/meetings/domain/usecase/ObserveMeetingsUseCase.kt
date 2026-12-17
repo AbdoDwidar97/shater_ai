@@ -2,7 +2,7 @@ package me.dwidar.shaterai.feature.meetings.domain.usecase
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import me.dwidar.shaterai.feature.meetings.domain.model.Meeting
+import me.dwidar.shaterai.feature.meetings.domain.entity.MeetingEntity
 import me.dwidar.shaterai.feature.meetings.domain.repository.MeetingsRepository
 import javax.inject.Inject
 
@@ -10,6 +10,6 @@ import javax.inject.Inject
 class ObserveMeetingsUseCase @Inject constructor(
     private val repository: MeetingsRepository,
 ) {
-    operator fun invoke(): Flow<List<Meeting>> =
+    operator fun invoke(): Flow<List<MeetingEntity>> =
         repository.observeMeetings().map { meetings -> meetings.sortedByDescending { it.recordedAtEpochMillis } }
 }

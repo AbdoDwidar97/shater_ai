@@ -1,11 +1,11 @@
 package me.dwidar.shaterai.feature.app_settings.presentation.mvi
 
 import androidx.compose.runtime.Immutable
-import me.dwidar.shaterai.feature.app_settings.domain.model.AppLanguage
+import me.dwidar.shaterai.feature.app_settings.domain.entity.AppLanguageEntity
 
 @Immutable
 data class AppSettingsState(
-    val selectedLanguage: AppLanguage = AppLanguage.ENGLISH,
+    val selectedLanguage: AppLanguageEntity = AppLanguageEntity.ENGLISH,
     val isLanguageSheetVisible: Boolean = false,
 )
 
@@ -18,5 +18,5 @@ sealed interface AppSettingsIntent {
     data class OnThemeToggleClicked(val isDarkTheme: Boolean) : AppSettingsIntent
     data object OnLanguageClicked : AppSettingsIntent
     data object OnLanguageSheetDismissed : AppSettingsIntent
-    data class OnLanguageSelected(val language: AppLanguage) : AppSettingsIntent
+    data class OnLanguageSelected(val language: AppLanguageEntity) : AppSettingsIntent
 }

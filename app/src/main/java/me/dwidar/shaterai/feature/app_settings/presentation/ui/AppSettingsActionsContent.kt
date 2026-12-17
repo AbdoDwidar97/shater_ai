@@ -5,7 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import me.dwidar.shaterai.feature.app_settings.domain.model.AppLanguage
+import me.dwidar.shaterai.feature.app_settings.domain.entity.AppLanguageEntity
 import me.dwidar.shaterai.feature.app_settings.presentation.mvi.AppSettingsIntent
 import me.dwidar.shaterai.feature.app_settings.presentation.mvi.AppSettingsState
 import me.dwidar.shaterai.feature.app_settings.presentation.ui.components.LanguageButton
@@ -58,7 +58,7 @@ private fun AppSettingsActionsContentDarkPreview() {
 private fun AppSettingsActionsContentSheetPreview() {
     ShaterAITheme(darkTheme = false) {
         AppSettingsActionsContent(
-            state = AppSettingsState(selectedLanguage = AppLanguage.ARABIC, isLanguageSheetVisible = true),
+            state = AppSettingsState(selectedLanguage = AppLanguageEntity.ARABIC, isLanguageSheetVisible = true),
             isDarkTheme = false,
             onIntent = {},
         )

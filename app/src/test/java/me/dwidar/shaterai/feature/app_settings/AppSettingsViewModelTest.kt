@@ -1,7 +1,7 @@
 package me.dwidar.shaterai.feature.app_settings
 
-import me.dwidar.shaterai.feature.app_settings.domain.model.AppLanguage
-import me.dwidar.shaterai.feature.app_settings.domain.model.ThemeMode
+import me.dwidar.shaterai.feature.app_settings.domain.entity.AppLanguageEntity
+import me.dwidar.shaterai.feature.app_settings.domain.entity.ThemeModeEntity
 import me.dwidar.shaterai.feature.app_settings.domain.repository.AppSettingsRepository
 import me.dwidar.shaterai.feature.app_settings.domain.usecase.GetAppLanguageUseCase
 import me.dwidar.shaterai.feature.app_settings.domain.usecase.SetAppLanguageUseCase
@@ -16,20 +16,20 @@ import org.junit.Rule
 import org.junit.Test
 
 private class FakeAppSettingsRepository(
-    private var language: AppLanguage = AppLanguage.ENGLISH,
-    private var themeMode: ThemeMode = ThemeMode.SYSTEM,
+    private var language: AppLanguageEntity = AppLanguageEntity.ENGLISH,
+    private var themeMode: ThemeModeEntity = ThemeModeEntity.SYSTEM,
 ) : AppSettingsRepository {
-    val languageCalls = mutableListOf<AppLanguage>()
-    val themeCalls = mutableListOf<ThemeMode>()
+    val languageCalls = mutableListOf<AppLanguageEntity>()
+    val themeCalls = mutableListOf<ThemeModeEntity>()
 
     override fun getLanguage() = language
-    override fun setLanguage(language: AppLanguage) {
+    override fun setLanguage(language: AppLanguageEntity) {
         this.language = language
         languageCalls += language
     }
 
     override fun getThemeMode() = themeMode
-    override fun setThemeMode(mode: ThemeMode) {
+    override fun setThemeMode(mode: ThemeModeEntity) {
         themeMode = mode
         themeCalls += mode
     }
@@ -52,12 +52,12 @@ class AppSettingsViewModelTest {
     @Test
     fun `starts with the stored language and the sheet closed`() {
         val viewModel = AppSettingsViewModel(
-            GetAppLanguageUseCase(FakeAppSettingsRepository(language = AppLanguage.ARABIC)),
+            GetAppLanguageUseCase(FakeAppSettingsRepository(language = AppLanguageEntity.ARABIC)),
             SetAppLanguageUseCase(repository),
             SetThemeModeUseCase(repository),
         )
 
-        assertEquals(AppLanguage.ARABIC, viewModel.uiState.value.selectedLanguage)
+        assertEquals(AppLanguageEntity.ARABIC, viewModel.uiState.value.selectedLanguage)
         assertFalse(viewModel.uiState.value.isLanguageSheetVisible)
     }
 
@@ -77,10 +77,10 @@ class AppSettingsViewModelTest {
         val viewModel = viewModel()
         viewModel.onIntent(AppSettingsIntent.OnLanguageClicked)
 
-        viewModel.onIntent(AppSettingsIntent.OnLanguageSelected(AppLanguage.ARABIC))
+        viewModel.onIntent(AppSettingsIntent.OnLanguageSelected(AppLanguageEntity.ARABIC))
 
-        assertEquals(listOf(AppLanguage.ARABIC), repository.languageCalls)
-        assertEquals(AppLanguage.ARABIC, viewModel.uiState.value.selectedLanguage)
+        assertEquals(listOf(AppLanguageEntity.ARABIC), repository.languageCalls)
+        assertEquals(AppLanguageEntity.ARABIC, viewModel.uiState.value.selectedLanguage)
         assertFalse(viewModel.uiState.value.isLanguageSheetVisible)
     }
 
@@ -89,7 +89,7 @@ class AppSettingsViewModelTest {
         val viewModel = viewModel()
         viewModel.onIntent(AppSettingsIntent.OnLanguageClicked)
 
-        viewModel.onIntent(AppSettingsIntent.OnLanguageSelected(AppLanguage.ENGLISH))
+        viewModel.onIntent(AppSettingsIntent.OnLanguageSelected(AppLanguageEntity.ENGLISH))
 
         assertTrue(repository.languageCalls.isEmpty())
         assertFalse(viewModel.uiState.value.isLanguageSheetVisible)
@@ -102,6 +102,6 @@ class AppSettingsViewModelTest {
         viewModel.onIntent(AppSettingsIntent.OnThemeToggleClicked(isDarkTheme = false))
         viewModel.onIntent(AppSettingsIntent.OnThemeToggleClicked(isDarkTheme = true))
 
-        assertEquals(listOf(ThemeMode.DARK, ThemeMode.LIGHT), repository.themeCalls)
+        assertEquals(listOf(ThemeModeEntity.DARK, ThemeModeEntity.LIGHT), repository.themeCalls)
     }
 }
