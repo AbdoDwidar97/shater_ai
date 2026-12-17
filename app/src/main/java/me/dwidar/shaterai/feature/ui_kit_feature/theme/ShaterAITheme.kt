@@ -5,6 +5,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.ui.platform.LocalConfiguration
 
 /**
  * SHATER AI app theme. Dynamic color is intentionally not supported so the brand palette from
@@ -17,11 +18,14 @@ fun ShaterAITheme(
 ) {
     val colorScheme = if (darkTheme) ShaterDarkColorScheme else ShaterLightColorScheme
     val extendedColors = if (darkTheme) ShaterDarkExtendedColors else ShaterLightExtendedColors
+    // Arabic screens in the design use Cairo; everything else uses Manrope.
+    val isArabic = LocalConfiguration.current.locales[0]?.language == "ar"
+    val typography = if (isArabic) ShaterArabicTypography else ShaterTypography
 
     CompositionLocalProvider(LocalShaterExtendedColors provides extendedColors) {
         MaterialTheme(
             colorScheme = colorScheme,
-            typography = ShaterTypography,
+            typography = typography,
             shapes = ShaterShapes,
             content = content,
         )

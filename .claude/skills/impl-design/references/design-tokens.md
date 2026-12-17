@@ -57,7 +57,7 @@ Source of truth: the **Shater AI** project in Claude Design (screens `Main`/`Hom
 
 ## 4. Typography Scale (`MaterialTheme.typography`)
 
-UI font: **Manrope** (`ManropeFontFamily`, bundled in `res/font/manrope_*.ttf`, 400–800). Logo font: **Montserrat ExtraBold** (`ShaterBrandLogoTextStyle`). Arabic text falls back to the system Arabic font.
+UI font: **Manrope** (`ManropeFontFamily`, bundled in `res/font/manrope_*.ttf`, 400–800). Logo font: **Montserrat ExtraBold** (`ShaterBrandLogoTextStyle`). Arabic screens use **Cairo** 400–800 (`CairoFontFamily`, bundled as the variable font `res/font/cairo_variable.ttf`) with the same scale; `ShaterAITheme` switches to it automatically when the app locale is `ar`.
 
 | Style | Size / Weight | Used for |
 |---|---|---|

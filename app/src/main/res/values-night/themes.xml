@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.ShaterAI" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.ShaterAI" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="android:windowBackground">@color/shater_background</item>
     </style>
 </resources>

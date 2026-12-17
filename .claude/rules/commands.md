@@ -65,7 +65,7 @@ When this command is invoked:
 2. **Extract Target**:
    - Identify the screen or feature name from the command argument (`<feature/screen name>`).
 3. **Claude Design Lookup & Inspection**:
-   - Use the `DesignSync` tool (`list_projects`, `list_files`, `get_file`) to find the SHATER AI project and inspect the screen matching the target. If unavailable, ask the user for the link or screenshots.
+   - The SHATER AI design lives in the Claude artifact "Shater AI" (slug `5f68143d-0f2f-41da-895f-332e527c2380`). Use `mcp__claude-artifacts__list_files` / `read_file` to read the matching `project/*.dc.html` screen (`DesignSync` only works for projects still in standalone Claude Design). If unavailable, ask the user for the link or screenshots.
 4. **Follow 6-Step Implementation**:
    - **Step 1: Inspect Claude Design** - Review metadata, layout bounds, typography, and visual assets.
    - **Step 2: Audit UI Kit (`ui_kit_feature`)** - Check for existing shared components in `me.dwidar.shaterai.feature.ui_kit_feature/components/`. Reuse or extend existing components; avoid duplicating code.
